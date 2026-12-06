@@ -11,6 +11,7 @@ import testRoutes from "./routes/testRoutes.js";
 
 export function createApp() {
   const app = express();
+  app.set("trust proxy", 1);
 
   const allowedOrigins = env.clientUrl
     .split(",")
@@ -19,15 +20,19 @@ export function createApp() {
 
   app.use(helmet());
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-          callback(null, true);
-          return;
-        }
-        callback(new Error("CORS origin not allowed"));
-      },
-      credentials: true,
+    cors((req, callback) => {
+      const origin = req.headers.origin;
+      const host = req.headers["x-forwarded-host"] || req.headers.host;
+      const isSameHost =
+        Boolean(origin) &&
+        Boolean(host) &&
+        (origin === `https://${host}` || origin === `http://${host}`);
+
+      if (!origin || isSameHost || allowedOrigins.includes(origin)) {
+        callback(null, { origin: true, credentials: true });
+        return;
+      }
+      callback(new Error("CORS origin not allowed"));
     }),
   );
   app.use(express.json({ limit: "1mb" }));
