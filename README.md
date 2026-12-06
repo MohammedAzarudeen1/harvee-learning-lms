@@ -1,7 +1,10 @@
 # Harvee Learning — E-Learning Platform (MERN Stack)
 
 ## Project Overview
-Harvee Learning is a full-stack E-learning platform module built for the **Harvee Designs Full Stack Developer Practical Technical Assessment**. It supports **Admin** and **Student** roles with JWT authentication, course management, student enrollment and progress tracking, timed online multiple-choice tests with secure backend grading, and an Admin analytics dashboard.
+Harvee Learning is a full-stack E-learning platform module built for the **Harvee Designs Full Stack Developer Practical Technical Assessment**. It supports **Admin** and **Student** roles with `HttpOnly` cookie / JWT authentication, course management, student enrollment and progress tracking, timed online multiple-choice tests with secure backend grading, and an Admin analytics dashboard.
+
+* **Live Deployment (Vercel):** https://harvee-learning-lms.vercel.app
+* **GitHub Repository:** https://github.com/MohammedAzarudeen1/harvee-learning-lms
 
 ---
 
